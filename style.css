@@ -776,13 +776,15 @@ section {
 }
 
 .tile-cover {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 1px solid var(--border-color);
   background: var(--bg-secondary);
 }
 
-.tile-cover img {
+.tile-cover img,
+.tile-cover video {
   display: block;
   width: 100%;
   height: 100%;
@@ -790,8 +792,23 @@ section {
   transition: transform 0.5s var(--ease);
 }
 
-.project-tile:hover .tile-cover img {
+.project-tile:hover .tile-cover img,
+.project-tile:hover .tile-cover video {
   transform: scale(1.03);
+}
+
+.video-toggle {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
 .cover-term {

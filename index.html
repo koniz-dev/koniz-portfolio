@@ -294,7 +294,7 @@
             <div class="tile-cover"><img src="img/clash-blueprint-engine.webp" alt="Clash Blueprint Engine editor showing a base in 3D" width="800" height="500" loading="lazy" decoding="async"></div>
             <div class="tile-body">
               <h3 class="tile-title">Clash Blueprint Engine</h3>
-              <p class="project-description">A base layout editor and attack simulator for Clash of Clans, with undo/redo, live rule checks, A* pathfinding and a 3D view. The engine works without any framework.</p>
+              <p class="project-description">A base layout editor and attack simulator for Clash of Clans, with undo/redo, live rule checks, A* pathfinding and a 3D view. The engine works without any framework. Unofficial fan project.</p>
               <div class="project-tech">
                 <span class="tech-tag">TypeScript</span>
                 <span class="tech-tag">Next.js</span>
@@ -302,7 +302,11 @@
                 <span class="tech-tag">Vitest</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/koniz-dev/clash-blueprint-engine" target="_blank" rel="noopener" class="project-link project-link-primary">
+                <a href="https://koniz-dev.github.io/clash-blueprint-engine/editor/" target="_blank" rel="noopener" class="project-link project-link-primary">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square"/></svg>
+                  <span>Live demo</span>
+                </a>
+                <a href="https://github.com/koniz-dev/clash-blueprint-engine" target="_blank" rel="noopener" class="project-link">
                   <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                   <span>Code</span>
                 </a>
@@ -319,7 +323,7 @@
               <span class="dots"><i></i><i></i><i></i></span>
               <span class="window-title">koniz-dev / vinyl-music-player</span>
             </div>
-            <div class="tile-cover"><img src="img/vinyl-music-player.webp" alt="Vinyl Music Player playing a sample track" width="800" height="500" loading="lazy" decoding="async"></div>
+            <div class="tile-cover"><video src="img/vinyl-music-player.mp4" poster="img/vinyl-music-player.webp" width="800" height="500" muted loop playsinline preload="none" aria-label="Video made with Vinyl Music Player: a spinning record with synced lyrics"></video><button type="button" class="video-toggle" aria-label="Play video">play</button></div>
             <div class="tile-body">
               <h3 class="tile-title">Vinyl Music Player</h3>
               <p class="project-description">Turns an audio file into a vinyl-style music video with synced lyrics. Rendering, export and lyric timing with Whisper all run in the browser, so the audio never leaves the device.</p>
@@ -778,6 +782,21 @@ Fast-forward
     document.querySelectorAll('.reveal').forEach((el, i) => {
       el.style.setProperty('--delay', `${(i % 3) * 80}ms`);
       revealObserver.observe(el);
+    });
+
+    // Tile video: plays only while on screen, and can be paused
+    document.querySelectorAll('.tile-cover video').forEach(video => {
+      const button = video.nextElementSibling;
+      let wanted = !prefersReducedMotion;
+      let visible = false;
+      const update = () => {
+        if (wanted && visible) video.play().catch(() => { wanted = false; update(); });
+        else video.pause();
+        button.textContent = wanted ? 'pause' : 'play';
+        button.setAttribute('aria-label', wanted ? 'Pause video' : 'Play video');
+      };
+      button.addEventListener('click', () => { wanted = !wanted; update(); });
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { threshold: 0.3 }).observe(video);
     });
 
     // Rotating role in the hero
