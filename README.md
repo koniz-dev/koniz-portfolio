@@ -37,6 +37,7 @@ koniz-portfolio/
 ├── .github/workflows/
 │   └── deploy.yml      # GitHub Pages deployment
 ├── index.html          # Main HTML file with portfolio content
+├── multi-shop-platform.html  # How Multi-shop Platform works
 ├── 404.html            # Terminal-style not-found page
 ├── style.css           # Main stylesheet with theme support
 ├── avatar.jpg          # Profile photo (400x400)
