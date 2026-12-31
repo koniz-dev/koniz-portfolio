@@ -1,6 +1,6 @@
 # Nguyen Anh Kiet - Portfolio Website
 
-A developer-flavoured, responsive portfolio website. The UI borrows from the tools engineers live in: a typing terminal with `neofetch` in the hero, `git log --graph` work history, editor-style skill files and repo-style project cards — with dark/light themes and smooth animations.
+A developer-flavoured, responsive portfolio website. The UI borrows from the tools engineers live in: a typing terminal with `neofetch` in the hero and repo-style project cards with real screenshots, in dark and light themes.
 
 ## 🚀 Live Demo
 
@@ -11,7 +11,7 @@ Visit the live website: [https://koniz-dev.github.io/koniz-portfolio](https://ko
 - **Responsive Design**: Optimized for all devices (desktop, tablet, mobile)
 - **Dark/Light Theme**: Toggle between dark and light themes with persistent preference
 - **Smooth Animations**: Intersection Observer API for scroll-triggered animations
-- **Terminal / IDE aesthetic**: Animated terminal hero, git-log timeline, syntax-highlight colour palette
+- **Terminal / IDE aesthetic**: Animated terminal hero, window-style cards, syntax-highlight colour palette
 - **Interactive Navigation**: Smooth scrolling, active section highlighting, scroll progress bar and mobile menu
 - **Project Showcase**: Comprehensive display of technical skills and featured projects
 - **Contact Integration**: Direct links to email, LinkedIn, and GitHub
@@ -39,8 +39,9 @@ koniz-portfolio/
 ├── index.html          # Main HTML file with portfolio content
 ├── 404.html            # Terminal-style not-found page
 ├── style.css           # Main stylesheet with theme support
-├── avatar.jpg          # Profile avatar image (256x256)
-├── avatar-128.jpg      # Smaller avatar for low-DPI screens
+├── avatar.jpg          # Profile photo (400x400)
+├── avatar-200.jpg      # Smaller photo for low-DPI screens
+├── img/                # Project screenshots (WebP, 800x500 for the small cards)
 ├── favicon.svg         # Site icon
 ├── og.jpg              # Link preview image (1200x630)
 └── README.md           # Project documentation
@@ -111,8 +112,8 @@ The website supports both light and dark themes. To customize:
 
 ### Avatar Image
 
-Replace `avatar.jpg` with your own profile picture:
-- Recommended size: 256x256px (it is displayed at 112px)
+Replace `avatar.jpg` and `avatar-200.jpg` with your own profile picture:
+- Recommended size: 400x400px and 200x200px (it is displayed at 160px)
 - Format: JPG, PNG, or WebP
 - The image includes a fallback icon if loading fails
 
