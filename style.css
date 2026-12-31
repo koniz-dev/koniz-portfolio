@@ -1256,18 +1256,6 @@ section {
   color: var(--primary-color);
 }
 
-.contact-languages h4 {
-  color: var(--text-primary);
-  margin-bottom: 0.25rem;
-  font-weight: 700;
-}
-
-.contact-languages p {
-  color: var(--text-secondary);
-  margin-bottom: 0;
-  font-size: 0.95rem;
-}
-
 .contact-terminal-body {
   display: flex;
   flex-direction: column;
