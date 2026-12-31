@@ -1,4 +1,4 @@
-# Nguyễn Anh Kiệt - Portfolio Website
+# Nguyen Anh Kiet - Portfolio Website
 
 A developer-flavoured, responsive portfolio website. The UI borrows from the tools engineers live in: a typing terminal with `neofetch` in the hero, `git log --graph` work history, editor-style skill files and repo-style project cards — with dark/light themes and smooth animations.
 
@@ -168,7 +168,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 👨‍💻 Author
 
-**Nguyễn Anh Kiệt**
+**Nguyen Anh Kiet**
 - GitHub: [@koniz-dev](https://github.com/koniz-dev)
 - LinkedIn: [koniz-dev](https://www.linkedin.com/in/kiet-nguyen-583463276)
 - Email: kietna.work@gmail.com
@@ -183,4 +183,4 @@ Give a ⭐️ if this project helped you!
 
 ---
 
-*Built with ❤️ by Nguyễn Anh Kiệt*
+*Built with ❤️ by Nguyen Anh Kiet*
