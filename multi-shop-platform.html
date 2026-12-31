@@ -64,6 +64,7 @@
         <a href="https://ecommerce-admin-pi-teal.vercel.app" target="_blank" rel="noopener" class="project-link"><svg class="icon" aria-hidden="true"><use href="#i-gauge-high"/></svg> <span>Admin demo</span></a>
         <a href="https://github.com/koniz-dev/multi-shop-platform" target="_blank" rel="noopener" class="project-link"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> <span>Code</span></a>
       </div>
+      <p class="project-note">To look inside the admin, choose "View the demo shop" on the sign-in page. No account needed, and it's read-only.</p>
     </header>
         <img class="case-img" src="img/multi-shop-storefront.webp" alt="Storefront home page of the sample shop Rattan House" width="1920" height="1200" decoding="async">
 
@@ -81,11 +82,14 @@
     <section>
       <h2>Two customers, one item left</h2>
       <p>Paying takes minutes. If stock only drops after payment, two people can pay for the same last item. So the item is held when checkout starts, before the customer sees the Stripe page.</p>
-      <p>Reading the stock and then writing it back would leave a gap between the two steps. Instead, one update both checks and subtracts, and it only matches if enough is left:</p>
+      <p>Reading the stock and then writing it back would leave a gap between the two steps. Instead, one update both checks and subtracts. It only matches if enough is left and the price is still the one the customer is about to pay:</p>
         <figure class="case-code window">
           <figcaption class="window-bar"><a href="https://github.com/koniz-dev/multi-shop-admin/blob/HEAD/lib/checkout.ts" target="_blank" rel="noopener">lib/checkout.ts</a></figcaption>
           <pre tabindex="0"><code><span class="kw">const</span> claimed = <span class="kw">await</span> tx.productVariant.updateMany({
-  where: { id: item.variantId, stock: { gte: item.quantity } },
+  where: {
+    id: item.variantId, productId: variant.productId, status: <span class="str">'active'</span>,
+    price: variant.price, stock: { gte: item.quantity },
+  },
   data: { stock: { decrement: item.quantity } },
 });
 <span class="kw">if</span> (!claimed.count) <span class="kw">throw</span> <span class="kw">new</span> CheckoutError(409, <span class="str">'One or more items are out of stock'</span>);</code></pre>
@@ -104,7 +108,7 @@
   data: { state: outcome, stripeSessionId: session.id },
 });</code></pre>
         </figure>
-      <p>A repeated event finds nothing to change and stops. For double clicks, the storefront sends the same key with each attempt, and the API answers with the checkout it already opened. If the cart changed in between, it refuses instead of charging the old amount.</p>
+      <p>A repeated event finds nothing to change and stops. For double clicks, the storefront sends the same key with each attempt, and the API answers with the checkout it already opened. A changed cart gets a new key, and the API refuses an old key that comes with different items.</p>
       <p>One case can't be solved by code alone: a payment that arrives after the stock was already returned. The order is kept as paid and marked for a stock check, so the shop owner decides whether to ship or refund.</p>
         <img class="case-img" src="img/multi-shop-dashboard.webp" alt="Admin overview with a warning that one paid order needs a stock check" width="1920" height="1200" loading="lazy" decoding="async">
     </section>
@@ -121,7 +125,7 @@
   { ...options, idempotencyKey: <span class="str">`refund:${orderId}:${attempt}`</span> },
 );</code></pre>
         </figure>
-      <p>Stock is added back once, and only if the order had really taken it.</p>
+      <p>The shop owner chooses whether the items go back on sale, since a parcel may already be on its way. Stock is added back once, and only if the order had really taken it.</p>
     </section>
 
     <section>
